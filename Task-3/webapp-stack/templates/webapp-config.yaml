@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: webapp-config
+  namespace: {{ .Release.Namespace }}
+data:
+  APP_TITLE: {{ "hello in MLOPS MENA COMMUNITY" | quote }}
+  APP_ENV: {{ "dev" | quote }}
+  MYSQL_PORT: {{ "3306" | quote }}
+  MYSQL_DATABASE: {{ "webapp" | quote }}
+  MYSQL_WRITE_HOST: {{ "mysql-write" | quote }}
+  MYSQL_READ_HOST: {{ "mysql-read" | quote }}
