@@ -1,0 +1,31 @@
+
+app:
+  replicaCount: 2
+  readinessPath: /health
+  pdb:
+    minAvailable: 1
+  image:
+    repository: webapp-api
+    tag: task3
+    pullPolicy: IfNotPresent
+
+mysql:
+  write:
+    replicaCount: 1
+  read:
+    replicaCount: 2
+  image:
+    repository: webapp-mysql
+    tag: task3
+    pullPolicy: IfNotPresent
+  auth:
+    rootPassword: rootpass123
+    appUser: webapp
+    appPassword: webapp123
+    replicationPassword: repl123
+
+storage:
+  pv:
+    size: 2Gi
+  pvc:
+    size: 2Gi
